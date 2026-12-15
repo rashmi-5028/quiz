@@ -1,0 +1,156 @@
+/* Colors */
+:root {
+  --ink: #17212b;
+  --muted: #4a5a69;
+  --blue: #154c79;
+  --blue-light: #e8f1f8;
+  --green: #1d7a34;
+  --green-light: #e3f4e6;
+  --red: #a12626;
+  --red-light: #fbe5e5;
+}
+
+/* Base styles */
+body {
+  font: 18px/1.6 system-ui, sans-serif;
+  margin: 0;
+  color: var(--ink);
+  background: linear-gradient(160deg, #e8f1f8, #f6f1fb);
+  min-height: 100vh;
+}
+
+main {
+  max-width: 36rem;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(21, 76, 121, 0.15);
+}
+
+input,
+button {
+  font: inherit;
+  padding: 0.6rem;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* Heading and progress */
+h1 {
+  font-size: clamp(1.6rem, 6vw, 2.2rem);
+  line-height: 1.15;
+  margin: 0 0 0.75rem;
+  color: var(--blue);
+}
+
+#progress {
+  margin: 0 0 0.4rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+#bar {
+  height: 8px;
+  background: var(--blue-light);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+#fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--blue);
+  border-radius: 99px;
+  transition: width 0.3s;
+}
+
+/* Question and answers */
+h2 {
+  font-size: 1.4rem;
+  margin: 1.2rem 0 1rem;
+  overflow-wrap: anywhere;
+}
+
+#answers {
+  display: grid;
+  gap: 0.7rem;
+}
+
+#answers button {
+  text-align: left;
+  padding: 0.8rem 1rem;
+  background: #fff;
+  color: var(--ink);
+  border: 2px solid #c3ced8;
+  border-radius: 10px;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+#answers button:hover:not(:disabled) {
+  border-color: var(--blue);
+  background: var(--blue-light);
+}
+
+#answers button:disabled {
+  cursor: default;
+  color: var(--ink);
+  opacity: 1;
+}
+
+#answers button.correct {
+  background: #cdeed3;
+  border-color: var(--green);
+}
+
+#answers button.wrong {
+  background: #f6cccc;
+  border-color: var(--red);
+}
+
+/* Feedback, score and next button */
+#feedback {
+  min-height: 1.6em;
+  margin: 1rem 0 0.5rem;
+  font-weight: 600;
+}
+
+#score {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--blue);
+  margin: 0.5rem 0 1rem;
+}
+
+#next {
+  background: var(--blue);
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+  padding: 0.7rem 1.4rem;
+  font-weight: 600;
+}
+
+#next:hover {
+  background: #0f3a5c;
+}
+
+@media (max-width: 480px) {
+  main {
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+    min-height: 100vh;
+    box-sizing: border-box;
+  }
+}
